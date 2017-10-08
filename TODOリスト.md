@@ -74,7 +74,7 @@ sudo dpkg-reconfigure tzdata
 
 ```
 sudo apt-get update
-sudo apt-get install vim git sysstat dstat zsh tmux tree curl wget unzip ngrep sysv-rc-conf build-essential linux-headers-$(uname -r)
+sudo apt-get install vim git sysstat dstat zsh tmux tree curl wget unzip ngrep sysv-rc-conf build-essential linux-headers-$(uname -r) gdebi
 ```
 
 - [ ] emacsインストール
