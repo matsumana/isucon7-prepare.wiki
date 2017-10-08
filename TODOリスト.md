@@ -116,6 +116,7 @@ tar xvf peco_linux_amd64.tar.gz
 sudo cp -i peco_linux_amd64/peco /usr/local/bin
 ```
 
+- [ ] GitHubにアクセスするための鍵ファイル配置
 ```
 mkdir ~/.ssh
 chmod 700 ~/.ssh
