@@ -119,8 +119,10 @@ sudo cp -i peco_linux_amd64/peco /usr/local/bin
 ```
 mkdir ~/.ssh
 chmod 700 ~/.ssh
-vi ~/.ssh/isucon7
-chmod 600 ~/.ssh/isucon7
+vi ~/.ssh/isucon7_app
+vi ~/.ssh/isucon7_infra
+chmod 600 ~/.ssh/isucon7_app
+chmod 600 ~/.ssh/isucon7_infra
 
 vi ~/.ssh/config
 Host github.com
