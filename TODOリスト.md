@@ -169,6 +169,8 @@ mysql -u root データベース名 < dump.sql
 - [ ] コードを読んで内容を把握
 
 - [ ] netdataをインストール
+  - [ ] https://github.com/firehol/netdata/wiki/Installation  
+        bash <(curl -Ss https://my-netdata.io/kickstart.sh)
 
 - [ ] 全てのSQLのスロークエリログを取ってチャットに貼る
 
