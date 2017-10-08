@@ -131,7 +131,7 @@ Host github.com
     User git
     IdentityFile ~/.ssh/isucon7_app
 
-Host infra-github.com
+Host infra.github.com
     HostName github.com
     User git
     IdentityFile ~/.ssh/isucon7_infra
