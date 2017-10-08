@@ -4,7 +4,7 @@
 * 時間は8時間しかない (10時〜18時)
 * やったことがないことはできない
 * 普段どおりにやる
-* 大きな改修をしなくても、やるべき事をやればスコアは出る
+* 予選を突破するためには基本的な事+αが必要
 * 大きな改修をするなら早めがよい
 
 ---
@@ -43,15 +43,15 @@
 # よく使うコマンド
 
 ```
-sudo supervisorctl restart isucon_perl
+sudo supervisorctl restart xxx
+sudo systemctl restart xxx
 ```
 
 ---
 
 # 前日までに終わらせておく
-- [x] GCPにプロジェクトメンバーを追加
-- [x] GitHubにプライベートリポジトリを作って、他のメンバーに権限を付与
-- [x] メンバー全員から公開鍵をもらっておく (GCPのサーバにログインするために登録しておく)
+- [ ] GitHubにプライベートリポジトリを作って、他のメンバーに権限を付与
+- [ ] メンバー全員に秘密鍵を配る (サーバへのログインと、GitHubのリポジトリへのアクセスに必要)
 
 ---
 
@@ -111,37 +111,38 @@ sed -i".bak" -E "s@cyan@green@g" ~/dotfiles/.zshrc
 
 ```
 cd
-curl -O -L https://github.com/peco/peco/releases/download/v0.3.3/peco_linux_amd64.tar.gz
+curl -O -L https://github.com/peco/peco/releases/download/v0.5.1/peco_linux_amd64.tar.gz
 tar xvf peco_linux_amd64.tar.gz
 sudo cp -i peco_linux_amd64/peco /usr/local/bin
 ```
 
-- [ ] GitHubにアクセスするための鍵ファイル配置
 ```
-# ローカルPCで実行
-scp -i ~/.ssh/isucon5-qualifier ~/.ssh/isucon5-qualifier ST20265@xxxxxxxxx:~/.ssh/id_rsa
-scp -i ~/.ssh/isucon5-qualifier ~/.ssh/isucon5-qualifier.pub ST20265@xxxxxxxxx:~/.ssh/id_rsa.pub
-ssh -i ~/.ssh/isucon5-qualifier ST20265@xxxxxxxxx
+mkdir ~/.ssh
+chmod 700 ~/.ssh
+vi ~/.ssh/isucon7
+chmod 600 ~/.ssh/isucon7
 
-# サーバで実行
-chmod 600 ~/.ssh/isucon5-qualifier
+vi ~/.ssh/config
+Host github.com
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/isucon7_app
+
+Host infra-github.com
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/isucon7_infra
 ```
-
----
-
-# 他メンバーの環境セットアップ
-
-- [ ] GitHubにアクセスするための鍵ファイル配置
 
 ---
 
 # 作業手順
 
-- [x] ソースコードをGitHubで管理
+- [ ] ソースコードをGitHubで管理
 
     __必ずプライベートリポジトリにする__
 
-- [x] 設定ファイルをGitHubで管理
+- [ ] 設定ファイルをGitHubで管理
 
     __必ずプライベートリポジトリにする__
 
@@ -163,11 +164,9 @@ mysql -u root データベース名 < dump.sql
 
 - [ ] 実際にブラウザから動かしてみる
 
-- [ ] レギュレーションを3部印刷する
+- [ ] レギュレーションを3部印刷する (optional)
 
-- [ ] ソースコードを3部印刷する
-
-- [ ] コード改修作業用とインフラ作業用に3台のサーバを起動する (最後はインフラ用サーバにGitHubからコードをpullする)
+- [ ] ソースコードを3部印刷する (optional)
 
 - [ ] コードを読んで内容を把握
 
@@ -241,8 +240,6 @@ sudo ngrep -W byline -q port 80
 
 - [ ] nginxインストール＆設定
 
-- [ ] xbuildインストール＆設定 (Perl 5.22はインストールされてる？)
-
 - [ ] percona-toolkitでスロークエリログを分析
 
 ```
@@ -290,23 +287,23 @@ cat /proc/nginxやperlアプリケーションサーバのプロセスID/limits
 
 # 終了1時間前から開始する作業
 
-- [x] インスタンス情報を登録する
+- [ ] インスタンス情報を登録する
 
     __ISUCON5予選に使用しているGCP Project ID、ゾーン、インスタンスID__
 
-- [x] APサーバがproductionモードになっているか確認する
+- [ ] APサーバがproductionモードになっているか確認する
 
-- [x] 全てのSQLの実行計画を再確認
+- [ ] 全てのSQLの実行計画を再確認
 
     __インデックスは使われているか？__
 
-- [x] MySQLのスロークエリログ出力を止める
+- [ ] MySQLのスロークエリログ出力を止める
 
-- [x] アプリログの出力を止める
+- [ ] アプリログの出力を止める
 
-- [x] nginxログの出力を止める
+- [ ] nginxログの出力を止める
 
-- [x] 一度OSを再起動して、ベンチマークツールが動く状態になっている事を確認する
+- [ ] 一度OSを再起動して、ベンチマークツールが動く状態になっている事を確認する
 
 ---
 
