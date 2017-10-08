@@ -77,12 +77,6 @@ sudo apt-get update
 sudo apt-get install vim git sysstat dstat zsh tmux tree curl wget unzip ngrep sysv-rc-conf build-essential linux-headers-$(uname -r) gdebi
 ```
 
-- [ ] emacsインストール
-
-```
-sudo apt-get install emacs
-```
-
 - [ ] dotfilesセットアップ
 
 ```
@@ -173,6 +167,8 @@ mysql -u root データベース名 < dump.sql
 - [ ] ソースコードを3部印刷する (optional)
 
 - [ ] コードを読んで内容を把握
+
+- [ ] netdataをインストール
 
 - [ ] 全てのSQLのスロークエリログを取ってチャットに貼る
 
