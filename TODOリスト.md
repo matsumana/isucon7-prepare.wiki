@@ -187,19 +187,17 @@ set global slow_query_log_file = "/tmp/slow_query.log";
 ```
 http://www.slideshare.net/kazeburo/isucon-yapcasia-tokyo-2015/50
 sudo apt-get install percona-toolkit
-sudo sh -c 'pt-query-digest /tmp/slow_query.log > /tmp/digest_original.txt'
+sudo sh -c 'pt-query-digest --limit 10 /tmp/slow_query.log > /tmp/digest_original.txt'
 ```
 
-- [ ] kataribeを使ってアクセスログを分析
+- [ ] alpを使ってアクセスログを分析
 
 ```
 cd
-curl -O -L https://github.com/matsuu/kataribe/releases/download/v0.2.0/linux_amd64.zip
-mkdir kataribe
-cd $_
-unzip ../linux_amd64.zip
-vim kataribe.toml
-cat /usr/local/nginx/logs/access.log | ~/kataribe/kataribe > /tmp/kataribe.txt
+curl -L -O https://github.com/tkuchiki/alp/releases/download/v0.3.1/alp_linux_amd64.zip
+unzip alp_linux_amd64.zip
+cp alp /usr/local/bin/
+alp --sum -r -f /var/log/nginx/access.log --aggregates='/keyword/.*' | more
 ```
 
 - [ ] ボトルネックを特定する (SQL, インデックス, スキーマ変更、memcached導入、ページの事前生成)
