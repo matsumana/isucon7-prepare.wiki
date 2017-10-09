@@ -240,14 +240,6 @@ sudo ngrep -W byline -q port 80
 
 - [ ] nginxインストール＆設定
 
-- [ ] percona-toolkitでスロークエリログを分析
-
-```
-http://www.slideshare.net/kazeburo/isucon-yapcasia-tokyo-2015/50
-sudo apt-get install percona-toolkit
-sudo sh -c 'pt-query-digest /var/lib/mysql/slow_query.log > /tmp/digest.txt'
-```
-
 - [ ] ファイルディスクリプタの上限を増やす
 
     __Max open filesの値を確認する__
