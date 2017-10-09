@@ -55,6 +55,28 @@ sudo systemctl restart xxx
 
 ---
 
+- [x] GitHubにアクセスするための鍵ファイル配置
+```
+mkdir ~/.ssh
+chmod 700 ~/.ssh
+vi ~/.ssh/isucon7_app
+vi ~/.ssh/isucon7_infra
+chmod 600 ~/.ssh/isucon7_app
+chmod 600 ~/.ssh/isucon7_infra
+
+vi ~/.ssh/config
+Host github.com
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/isucon7_app
+
+Host infra.github.com
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/isucon7_infra
+chmod 600 ~/.ssh/config
+```
+
 # まつざきの環境セットアップ
 - [ ] リポジトリを近いところに変更 __※必要であれば__
 
@@ -108,28 +130,6 @@ cd
 curl -O -L https://github.com/peco/peco/releases/download/v0.5.1/peco_linux_amd64.tar.gz
 tar xvf peco_linux_amd64.tar.gz
 sudo cp -i peco_linux_amd64/peco /usr/local/bin
-```
-
-- [ ] GitHubにアクセスするための鍵ファイル配置
-```
-mkdir ~/.ssh
-chmod 700 ~/.ssh
-vi ~/.ssh/isucon7_app
-vi ~/.ssh/isucon7_infra
-chmod 600 ~/.ssh/isucon7_app
-chmod 600 ~/.ssh/isucon7_infra
-
-vi ~/.ssh/config
-Host github.com
-    HostName github.com
-    User git
-    IdentityFile ~/.ssh/isucon7_app
-
-Host infra.github.com
-    HostName github.com
-    User git
-    IdentityFile ~/.ssh/isucon7_infra
-chmod 600 ~/.ssh/config
 ```
 
 ---
