@@ -305,6 +305,8 @@ cat /proc/nginxやperlアプリケーションサーバのプロセスID/limits
 
 - [ ] nginxログの出力を止める
 
+- [ ] netdata自動起動無効化 systemctl disable netdata.service
+
 - [ ] 一度OSを再起動して、ベンチマークツールが動く状態になっている事を確認する
 
 ---
